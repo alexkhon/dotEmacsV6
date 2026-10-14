@@ -850,3 +850,14 @@
 ;; need to map this
 ;; lsp-ui-imenu 
 ;; imenu-list (this might be simpler)
+;; ===========================================================================
+;; note taking
+;; ===========================================================================
+
+;; pdf-tool
+;; --------------------------------------------------------------------------------
+(use-package pdf-tools :ensure t)
+(add-to-list 'auto-mode-alist '("\\.pdf\\'" . pdf-view-mode))
+(add-hook 'pdf-view-mode-hook (lambda () (display-line-numbers-mode 0)))
+
+(use-package org-noter)
