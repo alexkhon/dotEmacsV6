@@ -144,3 +144,8 @@ https://github.com/emacs-lsp/lsp-ui
                 '(("C"     (astyle "--mode=c"))
                   ("Shell" (shfmt "-i" "4" "-ci")))))
 #+end_src
+* debugger UI
+** code
+#+begin_src emacs-lisp
+(use-package realgud)
+#+end_src
