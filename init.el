@@ -855,10 +855,12 @@
 (setq-default window-divider-default-bottom-width 2)
 (window-divider-mode t)
 
-(org-babel-load-file (expand-file-name "~/Config/dotEmacsV6/babel/prog-mode.org"))
-(org-babel-load-file (expand-file-name "~/Config/dotEmacsV6/babel/prog-python-mode.org"))
+;;(org-babel-load-file (expand-file-name "~/Config/dotEmacsV6/babel/prog-mode.org"))
+;;(org-babel-load-file (expand-file-name "~/Config/dotEmacsV6/babel/prog-python-mode.org"))
 
 ;; in c mode
+
+(org-babel-load-file (expand-file-name "~/Config/dotEmacsV6/babel/prog-mode.org"))
 (global-set-key (kbd "S-<f5>") #'compile)
 ;;(global-set-key (kbd "<f5>")   #'flycheck-list-errors)
 (global-set-key (kbd "<f5>")   #'lsp-ui-flycheck-list) ;; on the fly!
