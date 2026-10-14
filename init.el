@@ -533,16 +533,16 @@
 ;; ===========================================================================
 ;; File handling
 ;; ===========================================================================
-(use-package openwith
-  :config
-  (setq openwith-associations
-	'(
-	  ;;("\\.pdf\\'"  "evince -f" (file))
-	  ("\\.pdf\\'"  "mupdf -A 8 -r 300" (file))
-	  ;;("\\.pdf\\'"  "okular" (file))
-	  ("\\.epub\\'" "mupdf -A 8 -r 300" (file))
-	  ))
-  (openwith-mode t))
+;; (use-package openwith
+;;   :config
+;;   (setq openwith-associations
+;; 	'(
+;; 	  ;;("\\.pdf\\'"  "evince -f" (file))
+;; 	  ("\\.pdf\\'"  "mupdf -A 8 -r 300" (file))
+;; 	  ;;("\\.pdf\\'"  "okular" (file))
+;; 	  ("\\.epub\\'" "mupdf -A 8 -r 300" (file))
+;; 	  ))
+;;   (openwith-mode t))
 
 ;; auto refresh files
 ;; auto reload file if the file has been updated
