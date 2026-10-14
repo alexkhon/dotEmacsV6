@@ -109,6 +109,8 @@
    'org-babel-load-languages
    '((python . t)
      (shell . t)
+     (C . t)
+     (makefile . t)
      ))
 )
 
