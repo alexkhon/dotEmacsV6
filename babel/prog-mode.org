@@ -130,3 +130,17 @@ https://github.com/emacs-lsp/lsp-ui
  lsp-ui-sideline-enable nil)
 (add-hook 'lsp-mode-hook 'lsp-ui-mode))
 #+end_src
+* formatter
+** reference
+- https://github.com/lassik/emacs-format-all-the-code
+- for c, you need to install astyle
+** code
+#+begin_src emacs-lisp
+(use-package format-all
+  :commands format-all-mode
+  :hook (prog-mode . format-all-mode)
+  :config
+  (setq-default format-all-formatters
+                '(("C"     (astyle "--mode=c"))
+                  ("Shell" (shfmt "-i" "4" "-ci")))))
+#+end_src
