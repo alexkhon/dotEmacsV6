@@ -869,6 +869,13 @@
 ;; need to map this
 ;; lsp-ui-imenu 
 ;; imenu-list (this might be simpler)
+
+;; match formatting tool 
+(setq-default indent-tabs-mode nil)
+(setq-default tab-width 4)
+(setq indent-line-function 'insert-tab)
+
+
 ;; ===========================================================================
 ;; note taking
 ;; ===========================================================================
