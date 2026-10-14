@@ -355,6 +355,21 @@
         doom-themes-enable-italic t) ; if nil, italics is universally disabled
   (load-theme 'doom-ir-black t))
 
+;; lambda-themes
+;;   https://github.com/Lambda-Emacs/lambda-themes
+;;
+;;   This theme uses less colors
+;; ---------------------------------------------------------------------------
+;; (use-package lambda-themes
+;;   :straight (:type git :host github :repo "lambda-emacs/lambda-themes") 
+;;   :custom
+;;   (lambda-themes-set-italic-comments t)
+;;   (lambda-themes-set-italic-keywords t)
+;;   (lambda-themes-set-variable-pitch nil) 
+;;   :config
+;;   ;; load preferred theme 
+;;   (load-theme 'lambda-dark-faded))
+
 
 ;; ===========================================================================
 ;; modeline
