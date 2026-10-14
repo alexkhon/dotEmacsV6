@@ -102,6 +102,10 @@
   ;;(add-hook 'org-mode-hook 'org-indent-mode)
   (add-hook 'org-mode-hook 'turn-on-auto-fill)
 
+  ;; needed for makefiles
+  ;; to ensure tangle does not mess with the TAB indentations
+  (setq org-src-preserve-indentation t)
+  
   ;; babel
   ;; https://orgmode.org/worg/org-contrib/babel/
   ;; https://eschulte.github.io/org-scraps/
