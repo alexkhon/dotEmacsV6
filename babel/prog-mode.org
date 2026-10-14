@@ -7,7 +7,13 @@
 
 * Summary
 1. common packages used in programming
-   
+
+* lexical binding
+#+begin_src emacs-lisp
+;;; -*- lexical-binding: t -*-
+#+end_src
+
+
 * highlight-indent-guides
 https://github.com/DarthFennec/highlight-indent-guides
 #+BEGIN_SRC emacs-lisp
