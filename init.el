@@ -483,6 +483,9 @@
   (setq org-imenu-depth 10)
   ;; :hook
   ;; (prog-mode . imenu-list-minor-mode)
+  ;;
+  ;; TODO
+  ;; - don't sort the imenu list
   )
 
 
