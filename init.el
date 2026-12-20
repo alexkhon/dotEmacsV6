@@ -736,6 +736,10 @@
 
 ;; Set electric pair mode
 ;; highlighted region can be surrounded by parenthesis
+;;
+;; @TODO
+;;  - add hook for mode specific electric pairs
+;;  - e.g., < > need not be paired in c-mode, but useful in HTML
 ;; ---------------------------------------------------------------------------
 (electric-pair-mode 1)
 
