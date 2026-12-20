@@ -277,23 +277,25 @@
 		    :background "black")
 
 ;; Highlight current line
-;; ---------------------------------------------------------------------------
+;; --------------------------------------------------------------
 (global-hl-line-mode 1)
 
 
 
-;; ===========================================================================
+;; ==============================================================
 ;; themes fonts and icons
-;; ===========================================================================
+;; ==============================================================
 
 ;; fonts
-;; --------------------------------------------------------------------------------
+;; --------------------------------------------------------------
+(set-frame-font "Roboto Mono Nerd Font-12" nil t)
+
 (set-face-attribute 'default nil
-                    :family "Iosevka Nerd Font Mono"
+                    :family "0xProto Nerd Font Mono"
                     :height 140)
 
 (set-face-attribute 'variable-pitch nil
-                    :family "Iosevka Nerd Font Mono")
+                    :family "0xProto Nerd Font Mono")
 
 (set-face-attribute 'fixed-pitch nil
                     :font "0xProto Nerd Font Mono"
@@ -305,7 +307,7 @@
                     :height 110)
 
 ;; set non edit mode fonts
-;; ...........................................................................
+;; ..............................................................
 (add-hook 'dired-mode-hook
           (lambda ()
             (face-remap-add-relative 'default
@@ -415,7 +417,14 @@
    ((string= akh-modeline-color 'blue)   (set-face-attribute 'mode-line nil :background "#5E81AC" ))
    )
 
-  (set-face-attribute 'mode-line-inactive nil 
+  (setq doom-modeline-height 1) ; optional
+
+  (if (facep 'mode-line-active)
+      (set-face-attribute 'mode-line-active nil :family "Lilex Nerd Font Mono Bold" :height 120)
+    (set-face-attribute 'mode-line nil :family "Lilex Nerd Font Mono Bold" :height 120))
+
+  (set-face-attribute 'mode-line-inactive nil
+                      :family "Lilex Nerd Font Mono" :height 120
                       :background "#2E3440" 
                       :box nil)
     )
