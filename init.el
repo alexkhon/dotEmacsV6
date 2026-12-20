@@ -940,12 +940,15 @@
 ;; ===========================================================================
 
 ;; pdf-tool
+;; 1. be sure to run M-x pdf-tools-install
+;; 2. if the pdf doesn't render, M-x pdf-view-mode
 ;; --------------------------------------------------------------------------------
 (use-package pdf-tools :ensure t)
 (add-to-list 'auto-mode-alist '("\\.pdf\\'" . pdf-view-mode))
 (add-hook 'pdf-view-mode-hook (lambda () (display-line-numbers-mode 0)))
 
 (use-package org-noter)
+
 (custom-set-variables
  ;; custom-set-variables was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
