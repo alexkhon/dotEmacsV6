@@ -373,6 +373,9 @@
 ;;   ;; load preferred theme 
 ;;   (load-theme 'lambda-dark-faded))
 
+;; nicer theme
+;; (straight-use-package 'catppuccin-theme)
+;; (load-theme 'catppuccin :no-confirm)
 
 ;; ===========================================================================
 ;; modeline
