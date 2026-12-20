@@ -899,6 +899,8 @@
 
 
 ;; remapping standard keys
+;; ----------------------------------------------------------------------
+(global-set-key (kbd "C-x C-b") #'ibuffer)
 
 
 ;; windows separator
