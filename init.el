@@ -898,10 +898,6 @@
 
 
 
-;; ace window
-;; --------------------------------------------------------------------------------
-(global-set-key (kbd "M-s-w") #'ace-window)
-
 ;; remapping standard keys
 
 
