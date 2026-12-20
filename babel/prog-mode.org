@@ -139,6 +139,14 @@ https://github.com/emacs-lsp/lsp-ui
 ** reference
 - https://github.com/lassik/emacs-format-all-the-code
 - for c, you need to install astyle
+** style
+https://astyle.sourceforge.net/astyle.html
+https://en.wikipedia.org/wiki/Indentation_style
+** notes
+*** to tweak astyle formatting
+- experiment on the command line
+- then modify the settings below
+
 ** code
 #+begin_src emacs-lisp
 (use-package format-all
@@ -146,7 +154,7 @@ https://github.com/emacs-lsp/lsp-ui
   :hook (prog-mode . format-all-mode)
   :config
   (setq-default format-all-formatters
-                '(("C"     (astyle "--mode=c"))
+                '(("C"     (astyle "--mode=c" "--style=kr" "--squeeze-lines=1" --"squeeze-ws"))
                   ("Shell" (shfmt "-i" "4" "-ci")))))
 #+end_src
 
