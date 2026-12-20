@@ -168,6 +168,16 @@ https://en.wikipedia.org/wiki/Indentation_style
   (define-key prog-mode-map (kbd "C-\\") #'hs-toggle-hiding))
 #+end_src
 
+* set tab to be 4 spaces
+** code
+#+begin_src emacs-lisp
+(add-hook 'c-mode-hook 
+          (lambda() 
+            (setq indent-tabs-mode nil)
+            (setq tab-width 4)
+            ))
+#+end_src
+
 * debugger UI
 ** code
 #+begin_src emacs-lisp
