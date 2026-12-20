@@ -822,15 +822,28 @@
   (ibuffer-sidebar-toggle-sidebar))
 
 
-;; my C-x map
+;; M-s keys
+;; --------------------------------------------------------------------------------
+
+;; ace window
+;; --------------------------------------------------------------------------------
+(global-set-key (kbd "M-s-w") #'ace-window)
+
+;; dired
+;; --------------------------------------------------------------------------------
+(global-set-key (kbd "M-s-d") #'dired-jump)
+
+;; ibuffer
+;; --------------------------------------------------------------------------------
+(global-set-key (kbd "M-s-b") #'ibuffer)
+
+
+;; M-s-x map
 ;; --------------------------------------------------------------------------------
 (define-prefix-command 'meta-super-x-map)
 (global-set-key (kbd "M-s-x") 'meta-super-x-map)
 
 (define-key meta-super-x-map (kbd "s") #'sidebar-toggle)
-(define-key meta-super-x-map (kbd "w") #'ace-window)
-(define-key meta-super-x-map (kbd "d") #'dired-jump)
-(define-key meta-super-x-map (kbd "b") #'ibuffer)
 (define-key meta-super-x-map (kbd "i") #'imenu-list)
 
 ;; regions
