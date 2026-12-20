@@ -202,3 +202,6 @@ org-image-actual-width - set this to nil so that you can resize it inline
         org-edit-src-content-indentation 0)
 #+end_src
 
+
+* notes
+https://yannesposito.com/posts/0020-cool-looking-org-mode/index.html
