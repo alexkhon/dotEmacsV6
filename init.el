@@ -890,6 +890,7 @@
 (define-key meta-super-spc-map (kbd "c") #'er/mark-org-code-block)
 
 (define-key meta-super-spc-map (kbd "*") #'mc/mark-all-dwim)
+(define-key meta-super-spc-map (kbd "r") #'mc/mark-all-in-region)
 
 ;; NEED
 ;; add l mark current line 
