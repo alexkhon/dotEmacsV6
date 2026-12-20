@@ -153,7 +153,6 @@
 ;; ===========================================================================
 ;; minibuffer packages
 ;; ===========================================================================
-
 ;; https://alexforsale.github.io/posts/emacs-vertico/
 ;; https://prelude.emacsredux.com/en/stable/modules/vertico/ 
 
@@ -203,32 +202,28 @@
 ;; ===========================================================================
 ;; Completion Packages
 ;; ===========================================================================
-
+;; corfu
+;; https://github.com/minad/corfu
+;;
+;; - see github for other config options
+;; - use TAB to invoke corfu
+;; - in C-mode hit ESC then TAB
+;; ......................................................................
 (use-package corfu
-  ;; Optional customizations
-  ;; :custom
-  ;; (corfu-cycle t)                ;; Enable cycling for `corfu-next/previous'
-  ;; (corfu-quit-at-boundary nil)   ;; Never quit at completion boundary
-  ;; (corfu-quit-no-match nil)      ;; Never quit, even if there is no match
-  ;; (corfu-preview-current nil)    ;; Disable current candidate preview
-  ;; (corfu-preselect 'prompt)      ;; Preselect the prompt
-  ;; (corfu-on-exact-match 'insert) ;; Configure handling of exact matches
-
   ;; Enable Corfu only for certain modes. See also `global-corfu-modes'.
-  ;; :hook ((prog-mode . corfu-mode)
-  ;;        (shell-mode . corfu-mode)
-  ;;        (eshell-mode . corfu-mode))
+  :hook ((prog-mode . corfu-mode))         
 
-  :init
-
-  ;; Recommended: Enable Corfu globally.  Recommended since many modes provide
-  ;; Capfs and Dabbrev can be used globally (M-/).  See also the customization
-  ;; variable `global-corfu-modes' to exclude certain modes.
-  (global-corfu-mode)
+  ;; Use TAB for cycling, default is `corfu-complete'.
+  :bind
+  (:map corfu-map
+        ("TAB" . corfu-next)
+        ([tab] . corfu-next)
+        ("S-TAB" . corfu-previous)
+        ([backtab] . corfu-previous))
 
   ;; Enable optional extension modes:
-  ;; (corfu-history-mode)
-  ;; (corfu-popupinfo-mode)
+  :init
+  (corfu-popupinfo-mode)
   )
 
 ;; A few more useful configurations...
