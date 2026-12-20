@@ -805,11 +805,12 @@
 (global-set-key (kbd "s-=")         #'text-scale-increase)
 
 
-(global-set-key (kbd "s-,") (lambda () (interactive)
-                              (if user-init-file
-                                  (find-file user-init-file)
-                                (message "Session did not include a user-init-file")
-                                )))
+(global-set-key (kbd "s-,")
+                (lambda () (interactive)
+                  (if user-init-file
+                      (find-file user-init-file)
+                    (message "Session did not include a user-init-file")
+                    )))
 
 
 ;; function to toggle both
