@@ -129,6 +129,11 @@ https://github.com/emacs-lsp/lsp-ui
  lsp-ui-peek-peek-height 25
  lsp-ui-sideline-enable nil)
 (add-hook 'lsp-mode-hook 'lsp-ui-mode))
+
+;; change the header for lsp-mode
+;; TODO
+;; need to work on keybindings for common coding functions
+(setq lsp-keymap-prefix "C-c l")
 #+end_src
 * formatter
 ** reference
