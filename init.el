@@ -831,7 +831,9 @@
   "Toggle both 'neotree' and `ibuffer-sidebar'."
   (interactive)
   (neotree-toggle)
-  (ibuffer-sidebar-toggle-sidebar))
+  ;;(ibuffer-sidebar-toggle-sidebar)
+  )
+
 ;; Search the buffer
 ;; CAPSLOCK (hold) - s avy-goto-char-time
 ;; CAPSLOCK (tap ) - s consult-line
