@@ -337,15 +337,6 @@
             ))
 
 
-(add-hook 'neotree-mode-hook
-          (lambda ()
-            (setq buffer-face-mode-face '(:family "0xProto Nerd Font Mono" :height 120))
-            (setq neo-window-width 35)      ; set width
-            (setq neo-smart-open t)         ; Focus current file when NeoTree opens
-            (setq neo-autorefresh nil)      ; Prevents aggressive constant centering
-            (buffer-face-mode)))
-
-
 ;; nerd-icons
 ;;   M-x nerd-icons-install-fonts
 ;;   https://github.com/rainstormstudio/nerd-icons.el
@@ -430,13 +421,37 @@
 ;; ===========================================================================
 ;; sidebars
 ;; ============================================================================
+(use-package all-the-icons
+  ;; neotree can use both all-the-icons and nerd-icons
+  ;; M-x all-the-icons-install-fonts
+  )
+
+
 (use-package neotree
   :ensure t
   :defer t
-  :bind ("<f8>" . neotree-toggle)
+;;  :bind ("<f8>" . neotree-toggle)
   :config
   (setq neo-smart-open t)
   )
+
+(define-prefix-command 'neotree-map)
+(global-set-key         (kbd "<f8>") 'neotree-map)
+(define-key neotree-map (kbd "<f8>")  #'neotree-toggle)
+(define-key neotree-map (kbd "f")     #'neotree-find)
+(define-key neotree-map (kbd "r")     #'neotree-refresh)
+(define-key neotree-map (kbd ".")     #'neotree-hidden-file-toggle)
+
+(add-hook 'neotree-mode-hook
+          (lambda ()
+            (setq buffer-face-mode-face '(:family "Lilex Nerd Font Mono" :height 120))
+            (setq neo-window-width 30)      ; set width
+            (setq neo-smart-open t)         ; Focus current file when NeoTree opens
+            (setq neo-autorefresh nil)      ; Prevents aggressive constant centering
+            (setq neo-theme 'icons)
+            (buffer-face-mode)))
+
+
 
 ;; ibuffer-sidebar
 ;; --------------------------------------------------------------------------------
