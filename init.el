@@ -658,8 +658,6 @@
 (use-package avy)
 
 
-
-
 ;; ripgrep
 ;; sudo port install ripgrep
 ;; ------------------------------------------------------------------------------
@@ -871,6 +869,27 @@
               (interactive)
               (term shell-file-name)))
 
+
+
+;; marking functions
+(defun akh-mark-line-move-to-end ()
+  "mark a line and move the point to the end"
+  (interactive)
+  (let ((start (line-beginning-position)))
+    (end-of-line)
+    (set-mark start))
+  )
+
+(defun akh-mark-line-move-to-begin ()
+  "mark a line and move the point to the beginning of line"
+  (interactive)
+  (let ((end (line-end-position)))
+    (beginning-of-line)
+    (set-mark end))
+  )
+
+
+
 ;; M-s-SPC map
 ;; regions
 ;; @TODO: expand region might be good in repeat mode
@@ -888,12 +907,11 @@
 (define-key meta-super-spc-map (kbd ";") #'er/mark-comment)
 (define-key meta-super-spc-map (kbd "c") #'er/mark-org-code-block)
 
+(define-key meta-super-spc-map (kbd "l") #'akh-mark-line-move-to-end)
+(define-key meta-super-spc-map (kbd "L") #'akh-mark-line-move-to-begin)
+
 (define-key meta-super-spc-map (kbd "*") #'mc/mark-all-dwim)
 (define-key meta-super-spc-map (kbd "r") #'mc/mark-all-in-region)
-
-;; NEED
-;; add l mark current line 
-;; add r for rectangle
 
 ;; jump
 ;; --------------------------------------------------------------------------------
