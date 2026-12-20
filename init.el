@@ -866,6 +866,13 @@
 (define-key meta-super-x-map (kbd "s") #'sidebar-toggle)
 (define-key meta-super-x-map (kbd "i") #'imenu-list)
 
+;; the function opens the terminal with asking which shell to use
+(define-key meta-super-x-map (kbd "t")
+            (lambda ()
+              (interactive)
+              (term shell-file-name)))
+
+;; M-s-SPC map
 ;; regions
 ;; @TODO: expand region might be good in repeat mode
 ;; --------------------------------------------------------------------------------
