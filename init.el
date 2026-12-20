@@ -823,6 +823,12 @@
   (interactive)
   (neotree-toggle)
   (ibuffer-sidebar-toggle-sidebar))
+;; Search the buffer
+;; CAPSLOCK (hold) - s avy-goto-char-time
+;; CAPSLOCK (tap ) - s consult-line
+;; --------------------------------------------------------------------------------
+(global-set-key (kbd "C-s") #'avy-goto-char-timer)
+(global-set-key (kbd "M-s") #'consult-line)
 
 
 ;; M-s keys
@@ -871,10 +877,6 @@
 ;; add l mark current line 
 ;; add r for rectangle
 
-;; find
-;; --------------------------------------------------------------------------------
-(global-set-key (kbd "M-s-f") #'consult-line)
-
 ;; jump
 ;; --------------------------------------------------------------------------------
 (define-prefix-command 'meta-super-j-map)
@@ -889,9 +891,7 @@
 ;; --------------------------------------------------------------------------------
 (global-set-key (kbd "M-s-w") #'ace-window)
 
-;; search
-;; --------------------------------------------------------------------------------
-(global-set-key (kbd "C-s") #'avy-goto-char-timer)
+;; remapping standard keys
 
 
 ;; windows separator
