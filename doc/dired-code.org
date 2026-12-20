@@ -1,0 +1,54 @@
+* Using dired as a left panel navigator
+
+* need dired-subtree
+#+begin_src emacs-list
+;; this is a prereq
+;; ..............................................................
+(use-package dired-subtree
+  :commands (dired-subtree-toggle dired-subtree-cycle)
+  :config
+  (setq dired-subtree-line-prefix " ")
+  (setq dired-subtree-use-backgrounds nil)
+  (setq dired-subtree-space 4)
+  )
+#+end_src
+
+* dired-sidebar
+#+begin_src emacs-lisp
+(setq dired-sidebar-subtree-line-prefix "__")
+(setq dired-sidebar-theme 'vscode)
+(setq dired-sidebar-use-term-integration t)
+(setq dired-sidebar-use-custom-font t))
+
+;; this config presents the simplest useful tree
+;; ..............................................................
+(use-package dired-sidebar
+  :bind (("C-x C-n" . dired-sidebar-toggle-sidebar))
+  :ensure t
+  :commands (dired-sidebar-toggle-sidebar)
+  :init
+  (add-hook 'dired-sidebar-mode-hook
+            (lambda ()
+              (unless (file-remote-p default-directory)
+                (auto-revert-mode))))
+  :config
+  (push 'toggle-window-split dired-sidebar-toggle-hidden-commands)
+  (push 'rotate-windows dired-sidebar-toggle-hidden-commands)
+#+end_src
+
+* need dired-x to hide all the dot files  
+;; ..............................................................  
+#+begin_src emacs-lisp
+(require 'dired-x)
+
+;; hide the dot files as well
+(setq dired-omit-files
+      (concat dired-omit-files "\\|^\\..+$"))
+#+end_src
+
+* set . to toggle the dot files
+;; ..............................................................  
+#+begin_src emacs-lisp
+(with-eval-after-load 'dired
+  (define-key dired-mode-map "." #'dired-omit-mode))
+#+end_src
