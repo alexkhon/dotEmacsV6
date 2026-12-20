@@ -1,0 +1,11 @@
+* lexical binding
+#+begin_src emacs-lisp
+;;; -*- lexical-binding: t -*-
+#+end_src
+
+* set windows side by side and the menu at the bottom
+#+begin_src emacs-lisp
+(setq ediff-window-setup-function  'ediff-setup-windows-plain)
+(setq ediff-split-window-function 'split-window-horizontally)
+(setq ediff-diff-options "-w")
+#+end_src
